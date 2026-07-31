@@ -89,6 +89,7 @@ const videoProjects = [
     category: "Proyecto académico",
     poster: "assets/videos/universidad/proyecto-04.png",
     video: "assets/videos/universidad/proyecto-04.mp4",
+    youtubeId: "d3wBf-AL5NI",
     description: "Proyecto personal: recopilación de las tomas más divertidas, montaje y efectos de sonido con tono humorístico.",
   },
   // TODO: reemplazar video local por embed de YouTube (vlog-personal)

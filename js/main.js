@@ -80,6 +80,7 @@ const videoProjects = [
     category: "Proyecto académico",
     poster: "assets/videos/universidad/proyecto-03.png",
     video: "assets/videos/universidad/proyecto-03.mp4",
+    youtubeId: "aT5_rS_OsYQ",
     description: "Captura de video, montaje audiovisual y selección musical para un video sobre la vida universitaria.",
   },
   // TODO: reemplazar video local por embed de YouTube (proyecto-04)
@@ -162,17 +163,21 @@ videoModal.innerHTML = `
     <button class="video-modal__close" type="button" aria-label="Cerrar video">×</button>
     <video class="video-modal__player" controls playsinline></video>
     <img class="video-modal__image" alt="" />
+    <iframe class="video-modal__player video-modal__youtube" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen hidden></iframe>
   </div>
 `;
 document.body.append(videoModal);
 
 const modalPlayer = videoModal.querySelector(".video-modal__player");
 const modalImage = videoModal.querySelector(".video-modal__image");
+const modalYoutube = videoModal.querySelector(".video-modal__youtube");
 const closeVideoModal = () => {
   modalPlayer.pause();
   modalPlayer.removeAttribute("src");
   modalPlayer.load();
   modalImage.removeAttribute("src");
+  modalYoutube.removeAttribute("src");
+  modalYoutube.hidden = true;
   videoModal.close();
 };
 
@@ -180,13 +185,21 @@ document.querySelector("#videos")?.addEventListener("click", (event) => {
   const trigger = event.target.closest("[data-video-index]");
   if (!trigger) return;
 
-  const project = videoProjects[Number(trigger.dataset.videoIndex)];
+const project = videoProjects[Number(trigger.dataset.videoIndex)];
   modalImage.hidden = true;
-  modalPlayer.hidden = false;
-  modalPlayer.src = project.video;
-  modalPlayer.poster = project.poster;
-  videoModal.showModal();
-  modalPlayer.play().catch(() => {});
+  if (project.youtubeId) {
+    modalPlayer.hidden = true;
+    modalYoutube.hidden = false;
+    modalYoutube.src = `https://www.youtube.com/embed/${project.youtubeId}?autoplay=1`;
+    videoModal.showModal();
+  } else {
+    modalYoutube.hidden = true;
+    modalPlayer.hidden = false;
+    modalPlayer.src = project.video;
+    modalPlayer.poster = project.poster;
+    videoModal.showModal();
+    modalPlayer.play().catch(() => {});
+  }
 });
 
 videoModal.querySelector(".video-modal__close").addEventListener("click", closeVideoModal);
@@ -198,6 +211,8 @@ videoModal.addEventListener("close", () => {
   modalPlayer.removeAttribute("src");
   modalPlayer.load();
   modalImage.removeAttribute("src");
+  modalYoutube.removeAttribute("src");
+  modalYoutube.hidden = true;
 });
 
 const instagramVideoGrid = document.querySelector("#grid-videos-ig");

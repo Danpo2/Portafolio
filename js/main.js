@@ -98,6 +98,7 @@ const videoProjects = [
     category: "Proyecto personal",
     poster: "assets/videos/vlog/vlog-personal.png",
     video: "assets/videos/vlog/vlog-personal.mp4",
+    youtubeId: "ijcDwZA5Yts",
     description: "Registro audiovisual de mi primer concierto, documentando el viaje y la experiencia desde una perspectiva personal.",
     featured: true,
   },

@@ -241,6 +241,13 @@ h2 { margin-bottom: 0; font-size: clamp(2.2rem, 4vw, 4rem); }
   background: #050505;
 }
 
+.video-modal__youtube {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  border: none;
+}
+
 .video-modal::backdrop { background: rgba(0, 0, 0, 0.82); }
 .video-modal__content { position: relative; }
 .video-modal__player { display: block; width: 100%; max-height: 78vh; background: #000; }

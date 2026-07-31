@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portafolio de Daniel Posada, ingeniero en multimedia."
+    />
+    <title>Daniel Posada | Portafolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Navegación principal">
+        <a class="is-active" href="#yo">Perfil</a>
+        <a href="#videos">Audiovisuales</a>
+        <a href="#piezas-graficas">Diseños</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero section">
+        <div class="hero__content">
+          <p class="eyebrow">Portafolio creativo</p>
+          <h1>Hola, soy Daniel Posada</h1>
+          <p class="hero__role">Ingeniero en multimedia</p>
+          <p class="hero__description">
+Diseño y desarrollo experiencias digitales que integran programación, edición de video, modelado 3D y producción audiovisual para crear soluciones creativas e innovadoras.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#videos">Ver proyectos</a>
+            <a
+              class="button button--secondary"
+              href="assets/docs/hoja-de-vida.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Ver CV</a>
+          </div>
+        </div>
+
+        <div class="hero__portrait-wrap">
+          <figure class="polaroid">
+            <img
+              src="assets/images/perfil/Yo disney.jpeg"
+              alt="Retrato de Daniel Posada"
+            />
+            
+          </figure>
+        </div>
+      </section>
+
+      <section id="yo" class="section about">
+        <div class="section__glow section__glow--left" aria-hidden="true"></div>
+        <div class="section-heading">
+          <p class="eyebrow">Tecnologías y Herramientas</p>
+          <h2>ㅤ</h2>
+        <div id="stack-tools" class="stack-tools marquee-wrapper" aria-label="Herramientas"></div>
+      </section>
+
+      <section id="videos" class="section projects">
+        <div class="section__glow section__glow--right" aria-hidden="true"></div>
+        <div class="section-heading">
+          <p class="eyebrow">Selección audiovisual</p>
+          <h2>Videos</h2>
+        </div>
+        <div id="grid-videos" class="video-grid" aria-label="Proyectos de video"></div>
+        <div id="vlog-project" class="vlog-project" aria-label="Vlog personal"></div>
+      </section>
+
+      <section id="piezas-graficas" class="section graphic-pieces">
+        <div class="section__glow section__glow--left" aria-hidden="true"></div>
+        <div class="section-heading">
+          <p class="eyebrow">Diseño y contenido</p>
+          <h2>Piezas gráficas</h2>
+        </div>
+        <p class="graphic-pieces__context">
+          Todas las piezas de esta sección fueron desarrolladas como parte de una campaña de contenido para redes sociales.
+        </p>
+        <div class="graphic-subsection">
+          <h3>Videos publicitarios</h3>
+          <div id="grid-videos-ig" class="instagram-grid" aria-label="Videos publicitarios"></div>
+        </div>
+        <div class="graphic-subsection">
+          <h3>Piezas gráficas</h3>
+          <div id="grid-fotos-ig" class="instagram-grid" aria-label="Piezas gráficas estáticas"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="footer">
+      <p class="footer__copyright">© <span id="current-year"></span> Daniel Posada.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
